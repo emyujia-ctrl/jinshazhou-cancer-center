@@ -128,3 +128,25 @@ a:hover{text-decoration:underline}
   .hero-txt h1{font-size:30px}
   .fgrid{grid-template-columns:1fr}
 }
+
+/* language switcher */
+.langwrap{position:relative;margin-left:auto}
+.langbtn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:#fff;color:var(--text);font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.langbtn:hover{border-color:var(--primary);color:var(--primary)}
+.langcaret{font-size:10px;opacity:.6}
+.langmenu{display:none;position:absolute;top:calc(100% + 6px);right:0;min-width:190px;max-height:70vh;overflow:auto;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:6px;z-index:2000}
+.langmenu.open{display:block}
+.langitem{padding:9px 12px;font-size:14px;color:var(--text);border-radius:8px;cursor:pointer}
+.langitem:hover{background:var(--bg-light);color:var(--primary)}
+.langitem.active{background:var(--bg-light);color:var(--primary);font-weight:700}
+
+/* hide google translate default chrome */
+.goog-te-banner-frame.skiptranslate,.goog-te-gadget-icon{display:none!important}
+body{top:0!important}
+#google_translate_element{display:none!important}
+.skiptranslate iframe{display:none!important}
+.goog-te-combo{display:none}
+@media(max-width:1020px){
+  .langbtn{padding:6px 10px;font-size:12.5px}
+  .langwrap{margin-left:0}
+}
