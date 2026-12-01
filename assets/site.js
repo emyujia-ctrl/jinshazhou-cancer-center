@@ -126,3 +126,39 @@ document.addEventListener('DOMContentLoaded',function(){
     document.head.appendChild(gs);
   }
 });
+
+// ===== inner-page signposts (skip homepage) =====
+document.addEventListener('DOMContentLoaded',function(){
+  if(document.querySelector('.hp-hero')) return; // homepage has its own CTAs
+  var WA='https://wa.me/8613318756178', TEL='tel:+8613318756178';
+
+  // 1. "what's next" banner before footer
+  var ftr=document.querySelector('.sitefooter');
+  if(ftr&&!document.querySelector('.nextstep')){
+    var ns=document.createElement('section');
+    ns.className='nextstep';
+    ns.innerHTML='<div class="ns-wrap">'+
+      '<h2>Take the Next Step</h2>'+
+      '<p>Send us your question or medical reports — a real person replies within 24 hours. No obligation.</p>'+
+      '<div class="ns-btns">'+
+      '<a class="hp-btn wa" href="'+WA+'" target="_blank" rel="noopener">💬 Chat on WhatsApp</a>'+
+      '<a class="hp-btn tel" href="'+TEL+'">📞 +86 133 1875 6178</a>'+
+      '</div>'+
+      '<div class="ns-links">'+
+      '<a href="/featured-treatments/">🎯 Treatments</a><span>|</span>'+
+      '<a href="/hospital-equipment/">🔬 Technology</a><span>|</span>'+
+      '<a href="/mdt/">👨‍⚕️ Doctors</a><span>|</span>'+
+      '<a href="/patient-stories/">📖 Patient Stories</a>'+
+      '</div></div>';
+    ftr.parentNode.insertBefore(ns,ftr);
+  }
+
+  // 2. mobile sticky action bar
+  if(window.matchMedia('(max-width:900px)').matches&&!document.querySelector('.mbar')){
+    var mb=document.createElement('div');
+    mb.className='mbar';
+    mb.innerHTML='<a class="mb-wa" href="'+WA+'" target="_blank" rel="noopener">💬 WhatsApp Us</a>'+
+      '<a class="mb-tel" href="'+TEL+'">📞 Call</a>';
+    document.body.appendChild(mb);
+  }
+});
